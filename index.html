@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тимофей — сайты и презентации под ключ</title>
+<meta name="description" content="Собираю лендинги и презентации под ключ: 3–5 дней, без конструкторов, с правками и чеком самозанятого.">
+<meta property="og:title" content="Тимофей — сайты и презентации под ключ">
+<meta property="og:description" content="Лендинги за 8–15 тыс. и презентации за 2,5–5 тыс. Правки включены, срок от трёх дней.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --paper:#faf8f4;
+    --ink:#15140f;
+    --muted:#6b675e;
+    --line:#e2ddd2;
+    --green:#14532d;
+    --green-soft:#e8efe9;
+    --card:#ffffff;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;margin:0}
+  h1{font-size:clamp(38px,6vw,72px);line-height:1.02}
+  h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08}
+  h3{font-size:22px;line-height:1.25}
+  p{margin:0}
+  a{color:inherit}
+  .eyebrow{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;
+  }
+
+  /* nav */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(250,248,244,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .mark{
+    width:38px;height:38px;border-radius:11px;background:var(--green);
+    color:#fff;display:grid;place-items:center;
+    font-family:Georgia,serif;font-size:18px;letter-spacing:-.03em;
+  }
+  .brand span{font-size:12.5px;line-height:1.25;color:var(--muted);max-width:160px}
+  .nav-links{display:flex;gap:28px;font-size:15px}
+  .nav-links a{text-decoration:none;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 22px;border-radius:999px;text-decoration:none;
+    font-size:15px;font-weight:600;border:1px solid transparent;
+    transition:transform .15s ease, background .2s, color .2s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-solid{background:var(--green);color:#fff}
+  .btn-solid:hover{background:#0f3f22}
+  .btn-ghost{border-color:var(--line);background:transparent}
+  .btn-ghost:hover{background:#fff}
+  .nav .btn{padding:10px 18px}
+
+  /* hero */
+  .hero{padding:clamp(56px,9vw,110px) 0 72px;display:grid;grid-template-columns:1.35fr .9fr;gap:64px;align-items:end}
+  .hero h1{margin:18px 0 24px;max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--green)}
+  .lead{font-size:19px;color:var(--muted);max-width:46ch}
+  .hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+  .facts{display:grid;gap:0;border-top:1px solid var(--line)}
+  .fact{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .fact b{font-family:Georgia,serif;font-size:26px;font-weight:400}
+  .fact span{font-size:14px;color:var(--muted);text-align:right}
+
+  /* sections */
+  section{padding:clamp(44px,5.5vw,72px) 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:36px;flex-wrap:wrap}
+  .sec-head p{color:var(--muted);max-width:40ch;font-size:16px}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 26px;display:flex;flex-direction:column;gap:14px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(21,20,15,.07)}
+  .card p{color:var(--muted);font-size:15.5px;flex:1}
+  .price{font-family:Georgia,serif;font-size:24px;padding-top:14px;border-top:1px dashed var(--line)}
+  .price small{display:block;font-family:inherit;font-size:13px;color:var(--muted);letter-spacing:0}
+
+  /* cases */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .case{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;display:block}
+  .thumb{aspect-ratio:16/10;position:relative;overflow:hidden}
+  .t1{background:linear-gradient(135deg,#14532d 0%,#2f7d52 55%,#a8c9b4 100%)}
+  .t2{background:linear-gradient(135deg,#1f2937 0%,#4b5563 50%,#d6d3cb 100%)}
+
+  /* mock-ups inside case thumbs */
+  .mock{
+    position:absolute;left:9%;right:9%;top:15%;bottom:-6%;
+    background:#fff;border-radius:10px 10px 0 0;
+    box-shadow:0 26px 60px rgba(0,0,0,.22);
+    padding:14px 14px 0;display:grid;grid-template-rows:auto auto 1fr;gap:10px;
+  }
+  .mock-bar{display:flex;gap:5px}
+  .mock-bar i{width:6px;height:6px;border-radius:50%;background:#dcd8cf}
+  .mock-hero{height:44%;border-radius:7px;background:linear-gradient(120deg,#eceadf,#f6f4ee)}
+  .mock-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+  .mock-row b{height:34px;border-radius:5px;background:#f1efe8;display:block}
+  .mock.slide{grid-template-rows:auto auto 1fr;gap:9px}
+  .mock.slide .mock-hero{height:auto;min-height:52px;background:none;display:grid;gap:7px;align-content:start;border-radius:0}
+  .mock.slide .mock-hero::before{content:"";height:11px;width:74%;border-radius:3px;background:#14532d;opacity:.85}
+  .mock.slide .mock-hero::after{content:"";height:6px;width:48%;border-radius:3px;background:#dcd8cf}
+  .mock.slide .mock-row{grid-template-columns:1fr 1fr}
+  .mock.slide .mock-row b{height:52px}
+  .case-body{padding:22px 24px 26px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .case-body span{font-size:13.5px;color:var(--muted)}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{border-top:2px solid var(--green);padding-top:22px}
+  .step b{display:block;font-family:Georgia,serif;font-size:15px;color:var(--green);margin-bottom:10px}
+  .step p{color:var(--muted);font-size:15.5px}
+
+  /* terms */
+  .terms{background:var(--green-soft);border-radius:calc(var(--radius) + 8px);padding:clamp(32px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .terms ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+  .terms li{display:flex;gap:12px;font-size:16px;color:#243126}
+  .terms li::before{content:"—";color:var(--green);flex:none}
+
+  /* cta */
+  .cta{background:var(--green);color:#fff;border-radius:calc(var(--radius) + 10px);padding:clamp(36px,6vw,72px);text-align:center}
+  .cta h2{color:#fff;max-width:20ch;margin:0 auto 18px}
+  .cta p{color:rgba(255,255,255,.72);max-width:44ch;margin:0 auto 32px}
+  .cta .btn{background:#fff;color:var(--green)}
+  .cta .btn:hover{background:#f0ece2}
+  .cta small{display:block;margin-top:20px;color:rgba(255,255,255,.55);font-size:13px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 46px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:40px;align-items:start}
+    .services,.cases,.steps{grid-template-columns:1fr}
+    .terms{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:520px){
+    .hero-actions .btn{width:100%}
+    .case-body{flex-direction:column;gap:6px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="mark">Т</span>
+      <span>Тимофей<br>сайты и презентации</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#cases">Работы</a>
+      <a href="#process">Порядок</a>
+      <a href="#terms">Условия</a>
+    </nav>
+    <a class="btn btn-solid" href="#contact">Обсудить задачу</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Фриланс · сайты и презентации</p>
+      <h1>Сайт, который продаёт. Презентация, которую <em>слушают</em>.</h1>
+      <p class="lead">Собираю лендинги и презентации под ключ: без конструкторов, без воды и без «дизайнера, который пропал». Правки включены, срок — от трёх дней.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="https://t.me/staffyx" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn-ghost" href="#cases">Посмотреть работы</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>3–5</b><span>дней на лендинг<br>или презентацию</span></div>
+      <div class="fact"><b>от 8 000 ₽</b><span>сайт под ключ,<br>включая правки</span></div>
+      <div class="fact"><b>2 круга</b><span>правок входят<br>в стоимость</span></div>
+      <div class="fact"><b>чек</b><span>самозанятый,<br>работа по договору</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <h2>Что можно заказать</h2>
+      <p>Фиксированная цена и срок до начала работы. Никаких «посчитаем потом».</p>
+    </div>
+    <div class="services">
+      <article class="card">
+        <h3>Лендинг</h3>
+        <p>Одна страница под услугу или товар: структура, текст, дизайн, адаптив под телефон. Готово к запуску рекламы.</p>
+        <div class="price">8 000 – 15 000 ₽<small>3–5 дней</small></div>
+      </article>
+      <article class="card">
+        <h3>Многостраничный сайт</h3>
+        <p>Главная, услуги, кейсы, контакты. Аккуратная типографика, быстрая загрузка, простая правка текстов.</p>
+        <div class="price">от 20 000 ₽<small>7–12 дней</small></div>
+      </article>
+      <article class="card">
+        <h3>Презентация</h3>
+        <p>Защита курсовой, коммерческое предложение, питч. Единый шаблон, читаемые слайды, без «простыней» текста.</p>
+        <div class="price">2 500 – 5 000 ₽<small>1–3 дня</small></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="sec-head">
+      <h2>Работы</h2>
+      <p>Здесь будут ваши проекты. Две заглушки — чтобы показать структуру и стиль.</p>
+    </div>
+    <div class="cases">
+      <a class="case" href="#">
+        <div class="thumb t1">
+          <div class="mock">
+            <div class="mock-bar"><i></i><i></i><i></i></div>
+            <div class="mock-hero"></div>
+            <div class="mock-row"><b></b><b></b><b></b></div>
+          </div>
+        </div>
+        <div class="case-body"><h3>Лендинг для студии ремонта</h3><span>сайт · 4 дня</span></div>
+      </a>
+      <a class="case" href="#">
+        <div class="thumb t2">
+          <div class="mock slide">
+            <div class="mock-bar"><i></i><i></i><i></i></div>
+            <div class="mock-hero"></div>
+            <div class="mock-row"><b></b><b></b></div>
+          </div>
+        </div>
+        <div class="case-body"><h3>Презентация к защите</h3><span>12 слайдов · 2 дня</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="sec-head">
+      <h2>Как проходит работа</h2>
+      <p>Три шага, без созвонов на два часа и «мы вернёмся с правками».</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01 — бриф</b><p>15 минут переписки: что продаём, кому, какие примеры нравятся. На выходе — структура и цена.</p></div>
+      <div class="step"><b>02 — макет</b><p>Показываю первый экран и сетку. Правки на этом этапе дешевле, чем после вёрстки.</p></div>
+      <div class="step"><b>03 — сдача</b><p>Готовая страница или файл презентации, исходники, два круга правок. Дальше — по желанию.</p></div>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="terms">
+      <div>
+        <p class="eyebrow" style="margin-bottom:16px">Условия</p>
+        <h2 style="font-size:clamp(24px,3vw,34px)">Всё прозрачно</h2>
+      </div>
+      <ul>
+        <li>Предоплата 50%, остаток — после сдачи.</li>
+        <li>Два круга правок включены, дальше — по часам.</li>
+        <li>Работаю как самозанятый: договор и чек.</li>
+        <li>Исходники отдаю: Figma, HTML, .pptx.</li>
+        <li>Срок фиксируем до старта и не двигаем молча.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-bottom:0">
+    <div class="cta">
+      <h2>Расскажите, что нужно — отвечу в тот же день</h2>
+      <p>Пришлите ссылку на пример, который нравится, и пару слов о задаче. Дальше я скажу цену и срок.</p>
+      <a class="btn" href="https://t.me/staffyx" target="_blank" rel="noopener">Написать в Telegram</a>
+      <small>@staffyx · обычно отвечаю в течение часа, с 10:00 до 22:00 по Москве</small>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Тимофей · сайты и презентации под ключ</span>
+  <span>Самозанятый · чек и договор · Telegram <a href="https://t.me/staffyx" target="_blank" rel="noopener">@staffyx</a></span>
+</footer>
+
+</body>
+</html>
